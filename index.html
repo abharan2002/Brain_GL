@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="author" content="Abharan" />
+    <title>abharan / brain.code()</title>
+    <meta name="description" content="Abharan — a coder building interactive systems, distributed backends, and small experiments at the seam between software and the brain." />
+    <meta name="theme-color" content="#06060a" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%23ff3e88' stroke-width='2'/><circle cx='16' cy='16' r='5' fill='%23ff3e88'/></svg>" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script>history.scrollRestoration='manual';window.scrollTo(0,0)</script>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three.module.js"
+      }
+    }
+    </script>
+  </head>
+  <body>
+
+    <!-- Loader -->
+    <div id="loader" class="loader" aria-hidden="true">
+      <div class="loader__inner">
+        <div class="loader__label"><span data-loader-label>booting cortex</span><span class="loader__caret">_</span></div>
+        <div class="loader__bar"><span data-loader-fill></span></div>
+        <div class="loader__meta">
+          <span data-loader-pct>0</span><span>%</span>
+          <span class="loader__sep">·</span>
+          <span data-loader-stage>compiling shaders</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom cursor -->
+    <div id="cursor" class="cursor" aria-hidden="true">
+      <div class="cursor__dot"></div>
+      <div class="cursor__ring"></div>
+      <div class="cursor__label" data-cursor-label></div>
+    </div>
+
+    <!-- Background layers -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-noise" aria-hidden="true"></div>
+    <div class="bg-vignette" aria-hidden="true"></div>
+
+    <!-- Three.js canvas (fixed full viewport behind content) -->
+    <canvas id="brain-canvas" class="brain-canvas" aria-hidden="true"></canvas>
+
+    <!-- Nav -->
+    <header class="nav">
+      <a href="#home" class="nav__brand" data-magnet data-cursor="back to top">
+        <span class="nav__brand-glyph">◉</span>
+        <span class="nav__brand-text">abharan</span>
+        <span class="nav__brand-suffix">/brain.code()</span>
+      </a>
+      <nav class="nav__links">
+        <a href="#about" data-link>about</a>
+        <a href="#stack" data-link>stack</a>
+        <a href="#work" data-link>work</a>
+        <a href="#contact" data-link>contact</a>
+      </nav>
+      <div class="nav__status">
+        <span class="status-dot"></span>
+        <span data-clock>--:--:--</span>
+        <span class="status-sep">·</span>
+        <span>open for work</span>
+      </div>
+    </header>
+
+    <main id="app">
+
+      <!-- HERO -->
+      <section id="home" class="hero">
+        <div class="hero__bg-text" aria-hidden="true">
+          <span>cortex</span><span>cortex</span><span>cortex</span>
+        </div>
+
+        <div class="hero__copy">
+          <p class="kicker" data-reveal>
+            <span class="kicker__bracket">[</span>
+            <span>coder · systems · interfaces</span>
+            <span class="kicker__bracket">]</span>
+          </p>
+          <h1 class="hero__title">
+            <span class="line" data-split>Abharan</span>
+            <span class="line line--alt" data-split>builds brains that think</span>
+          </h1>
+          <p class="hero__lede" data-reveal>
+            I write code the way a cortex wires itself — fold by fold, signal by signal. Backends that don't flinch under load, interfaces that feel alive, and the occasional shader that has no business existing.
+          </p>
+          <div class="hero__cta" data-reveal>
+            <a class="btn btn--primary" href="#work" data-magnet data-cursor="see the work">
+              <span>see the work</span>
+              <span class="btn__arrow">→</span>
+            </a>
+            <a class="btn btn--ghost" href="#contact" data-magnet data-cursor="say hi">
+              <span>say hi</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__meta">
+          <div class="meta-row"><span class="meta-label">where</span><span class="meta-value">12.97°N · 77.59°E</span></div>
+          <div class="meta-row"><span class="meta-label">uptime</span><span class="meta-value" data-uptime>00:00:00</span></div>
+          <div class="meta-row"><span class="meta-label">scroll</span><span class="meta-value" data-scroll-pct>0%</span></div>
+          <div class="meta-row"><span class="meta-label">neurons</span><span class="meta-value" data-neurons>0</span></div>
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true">
+          <span>scroll</span>
+          <span class="scroll-hint__line"></span>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="section about">
+        <div class="section__head">
+          <span class="section__num">01 · about</span>
+          <span class="section__rule"></span>
+        </div>
+        <div class="about__grid">
+          <div class="about__lead">
+            <h2 class="section__title">
+              <span class="line" data-split>a small brain,</span>
+              <span class="line" data-split>a long terminal,</span>
+              <span class="line" data-split>a lot of curiosity.</span>
+            </h2>
+          </div>
+          <div class="about__body">
+            <p data-reveal>I work mostly on the parts of systems people don't see — the queues that don't drop messages, the migrations that run at 3am without paging anyone, the services that scale sideways without melting. But I keep one foot on the frontend because pixels are honest in a way servers aren't.</p>
+            <p data-reveal>The brain in the background isn't decoration. It's how I think about software: small specialized regions, dense local connections, slow global signals. Build the regions right and the whole thing learns.</p>
+            <ul class="about__list">
+              <li data-reveal><strong>now</strong> — building tools at the boundary of data and interaction</li>
+              <li data-reveal><strong>before</strong> — backend systems, ETL pipelines, the unglamorous middle</li>
+              <li data-reveal><strong>always</strong> — debugging at 1am with one tab of Stack Overflow open</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- STACK -->
+      <section id="stack" class="section stack">
+        <div class="section__head">
+          <span class="section__num">02 · stack</span>
+          <span class="section__rule"></span>
+        </div>
+        <h2 class="section__title">
+          <span class="line" data-split>the tools that</span>
+          <span class="line" data-split>don't get in the way.</span>
+        </h2>
+        <div class="stack__grid" data-stack-grid></div>
+      </section>
+
+      <!-- WORK -->
+      <section id="work" class="section work">
+        <div class="section__head">
+          <span class="section__num">03 · work</span>
+          <span class="section__rule"></span>
+        </div>
+        <h2 class="section__title">
+          <span class="line" data-split>things I've built,</span>
+          <span class="line" data-split>things still running.</span>
+        </h2>
+
+        <div class="work__list">
+          <article class="project" data-project data-cursor="open">
+            <div class="project__row">
+              <div class="project__index">001</div>
+              <h3 class="project__title">synapse · realtime sync engine</h3>
+              <div class="project__year">2025</div>
+            </div>
+            <div class="project__row project__row--meta">
+              <p class="project__desc">A websocket-backed CRDT sync layer that keeps a few hundred thousand clients in lockstep without making the database cry. Custom delta protocol, lazy replication, the works.</p>
+              <ul class="project__tags"><li>go</li><li>postgres</li><li>websockets</li><li>crdts</li></ul>
+            </div>
+          </article>
+
+          <article class="project" data-project data-cursor="open">
+            <div class="project__row">
+              <div class="project__index">002</div>
+              <h3 class="project__title">cortex · scrollable ML pipeline UI</h3>
+              <div class="project__year">2025</div>
+            </div>
+            <div class="project__row project__row--meta">
+              <p class="project__desc">A visual editor for stitching together model evaluation pipelines. Drag, drop, scrub through embeddings. Built so analysts could stop pinging engineers at 11pm.</p>
+              <ul class="project__tags"><li>typescript</li><li>react</li><li>webgl</li><li>python</li></ul>
+            </div>
+          </article>
+
+          <article class="project" data-project data-cursor="open">
+            <div class="project__row">
+              <div class="project__index">003</div>
+              <h3 class="project__title">axon · queueing without tears</h3>
+              <div class="project__year">2024</div>
+            </div>
+            <div class="project__row project__row--meta">
+              <p class="project__desc">A small, opinionated job queue for teams that outgrew cron but aren't ready for kafka. At-least-once delivery, visible retries, no operational fuss.</p>
+              <ul class="project__tags"><li>rust</li><li>redis</li><li>sqlite</li></ul>
+            </div>
+          </article>
+
+          <article class="project" data-project data-cursor="open">
+            <div class="project__row">
+              <div class="project__index">004</div>
+              <h3 class="project__title">dendrite · this site, kind of</h3>
+              <div class="project__year">2026</div>
+            </div>
+            <div class="project__row project__row--meta">
+              <p class="project__desc">A handcoded portfolio with a noise-displaced cerebellum living in the background. Three.js, GSAP, a custom shader that pretends to know neuroanatomy.</p>
+              <ul class="project__tags"><li>three.js</li><li>glsl</li><li>gsap</li><li>html</li></ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section contact">
+        <div class="section__head">
+          <span class="section__num">04 · contact</span>
+          <span class="section__rule"></span>
+        </div>
+        <h2 class="contact__title">
+          <span class="line" data-split>if it can be wired,</span>
+          <span class="line" data-split>it can be talked about.</span>
+        </h2>
+        <div class="contact__row">
+          <a class="contact__email" href="mailto:hello@abharan.dev" data-magnet data-cursor="copy">
+            <span class="contact__email-arrow">↗</span>
+            <span>hello@abharan.dev</span>
+          </a>
+        </div>
+        <ul class="contact__links">
+          <li><a href="#" data-magnet data-cursor="visit"><span>github</span><span>↗</span></a></li>
+          <li><a href="#" data-magnet data-cursor="visit"><span>linkedin</span><span>↗</span></a></li>
+          <li><a href="#" data-magnet data-cursor="visit"><span>twitter / x</span><span>↗</span></a></li>
+          <li><a href="#" data-magnet data-cursor="visit"><span>read.cv</span><span>↗</span></a></li>
+        </ul>
+      </section>
+
+      <footer class="footer">
+        <div class="footer__col"><span class="status-dot"></span><span>online · last deployed just now</span></div>
+        <div class="footer__col footer__col--center"><span>© <span data-year>2026</span> abharan · a brain, debugged by a brain</span></div>
+        <div class="footer__col footer__col--right"><a href="#home" data-magnet data-cursor="top">back to top ↑</a></div>
+      </footer>
+    </main>
+
+    <!-- libs (non-module, attach to window) -->
+    <script src="lib/gsap.min.js"></script>
+    <script src="lib/ScrollTrigger.min.js"></script>
+    <!-- app (module) -->
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
